@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درس المعادلات التفاعلي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            padding: 25px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .progress-section {
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #56ab2f, #a8e6cf);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .question-counter {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .stars {
+            display: flex;
+            gap: 5px;
+        }
+
+        .star {
+            font-size: 20px;
+            color: #ddd;
+            transition: color 0.3s ease;
+        }
+
+        .star.active {
+            color: #ffd700;
+        }
+
+        .motivation-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+        }
+
+        .question-section {
+            padding: 30px 20px;
+        }
+
+        .question-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #343a40;
+            text-align: center;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #495057;
+            line-height: 1.6;
+        }
+
+        .equation {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option, .true-false-btn {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .option:hover, .true-false-btn:hover {
+            background: #f8f9fa;
+            border-color: #6f42c1;
+            transform: translateY(-2px);
+        }
+
+        .option.correct {
+            background: #d1ecf1;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .option.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .true-false-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        .true-false-btn {
+            flex: 1;
+            font-weight: bold;
+        }
+
+        .input-container {
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            text-align: center;
+            direction: rtl;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #6f42c1;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hint {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            color: #856404;
+            text-align: center;
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .feedback.correct {
+            background: #d1ecf1;
+            color: #155724;
+            border: 1px solid #bee5eb;
+        }
+
+        .feedback.wrong {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .results-section {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .final-score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #6f42c1;
+            margin: 20px 0;
+        }
+
+        .performance-message {
+            font-size: 1.1rem;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .excellent {
+            background: #d1ecf1;
+            color: #155724;
+        }
+
+        .good {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .needs-improvement {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .retry-btn {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px;
+        }
+
+        .share-section {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .share-btn {
+            background: #25d366;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .bounce {
+            animation: bounce 0.6s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>درس المعادلات التفاعلي</h1>
+            <p>الصف الثالث المتوسط - المنهج السعودي</p>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="stats">
+                <div class="question-counter" id="questionCounter">السؤال 1 من 10</div>
+                <div class="stars" id="stars">
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                </div>
+            </div>
+            <div class="motivation-circle" id="motivationCircle">🎯</div>
+        </div>
+
+        <div class="question-section" id="questionSection">
+            <!-- سيتم إدراج الأسئلة هنا -->
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="motivation-circle">🎉</div>
+            <h2>النتيجة النهائية</h2>
+            <div class="final-score" id="finalScore"></div>
+            <div class="performance-message" id="performanceMessage"></div>
+            <button class="retry-btn" onclick="restartQuiz()">إعادة المحاولة</button>
+        </div>
+
+        <div class="share-section">
+            <p>شارك هذا الدرس مع زملائك</p>
+            <a href="#" class="share-btn" onclick="shareQuiz()">مشاركة عبر واتساب</a>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                type: 'multiple',
+                title: 'حل المعادلة',
+                question: 'احسب قيمة س في المعادلة التالية:',
+                equation: 'س + 5 = 12',
+                options: ['7', '6', '8', '5'],
+                correct: 0,
+                explanation: 'س + 5 = 12، إذن س = 12 - 5 = 7'
+            },
+            {
+                type: 'true-false',
+                title: 'صح أم خطأ؟',
+                question: 'هل المعادلة التالية صحيحة؟',
+                equation: '2س - 4 = 8 عندما س = 6',
+                correct: true,
+                explanation: '2 × 6 - 4 = 12 - 4 = 8 ✓'
+            },
+            {
+                type: 'fill',
+                title: 'أكمل الفراغ',
+                question: 'ما قيمة ص في المعادلة:',
+                equation: 'ص - 3 = 9',
+                correct: '12',
+                explanation: 'ص - 3 = 9، إذن ص = 9 + 3 = 12'
+            },
+            {
+                type: 'multiple',
+                title: 'اختر الإجابة الصحيحة',
+                question: 'إذا كان 3ك = 15، فما قيمة ك؟',
+                equation: '3ك = 15',
+                options: ['4', '5', '6', '3'],
+                correct: 1,
+                explanation: '3ك = 15، إذن ك = 15 ÷ 3 = 5'
+            },
+            {
+                type: 'fill',
+                title: 'احسب قيمة المتغير',
+                question: 'أوجد قيمة م في المعادلة:',
+                equation: 'م + 8 = 20',
+                correct: '12',
+                explanation: 'م + 8 = 20، إذن م = 20 - 8 = 12',
+                hint: 'تذكر: عندما نريد إيجاد المتغير، نعزله بنقل الرقم إلى الطرف الآخر'
+            },
+            {
+                type: 'true-false',
+                title: 'تحقق من صحة المعادلة',
+                question: 'هل قيمة ن = 4 تحقق المعادلة؟',
+                equation: '2ن + 3 = 11',
+                correct: true,
+                explanation: '2 × 4 + 3 = 8 + 3 = 11 ✓'
+            },
+            {
+                type: 'multiple',
+                title: 'حل المعادلة',
+                question: 'احسب قيمة ع في المعادلة:',
+                equation: 'ع ÷ 4 = 3',
+                options: ['10', '12', '14', '16'],
+                correct: 1,
+                explanation: 'ع ÷ 4 = 3، إذن ع = 3 × 4 = 12'
+            },
+            {
+                type: 'fill',
+                title: 'أكمل الحل',
+                question: 'ما قيمة ل في المعادلة:',
+                equation: '5ل - 7 = 18',
+                correct: '5',
+                explanation: '5ل - 7 = 18، إذن 5ل = 18 + 7 = 25، وبالتالي ل = 25 ÷ 5 = 5',
+                hint: 'أولاً انقل العدد 7 إلى الطرف الآخر، ثم اقسم على 5'
+            },
+            {
+                type: 'true-false',
+                title: 'فحص المعادلة',
+                question: 'هل المعادلة محققة عندما هـ = 3؟',
+                equation: '4هـ - 2 = 10',
+                correct: true,
+                explanation: '4 × 3 - 2 = 12 - 2 = 10 ✓'
+            },
+            {
+                type: 'multiple',
+                title: 'السؤال الأخير',
+                question: 'إذا كان 2ر + 5 = 13، فما قيمة ر؟',
+                equation: '2ر + 5 = 13',
+                options: ['3', '4', '5', '6'],
+                correct: 1,
+                explanation: '2ر + 5 = 13، إذن 2ر = 13 - 5 = 8، وبالتالي ر = 8 ÷ 2 = 4'
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function updateProgress() {
+            const progress = (currentQuestion / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('questionCounter').textContent = `السؤال ${currentQuestion + 1} من ${questions.length}`;
+        }
+
+        function updateMotivationCircle() {
+            const circle = document.getElementById('motivationCircle');
+            const icons = ['🎯', '🔥', '💫', '⭐', '🏆'];
+            const colors = [
+                'linear-gradient(135deg, #ff9a9e, #fecfef)',
+                'linear-gradient(135deg, #a8edea, #fed6e3)',
+                'linear-gradient(135deg, #ffecd2, #fcb69f)',
+                'linear-gradient(135deg, #667eea, #764ba2)',
+                'linear-gradient(135deg, #ff6b6b, #feca57)'
+            ];
+            
+            const index = Math.min(Math.floor(currentQuestion / 2), icons.length - 1);
+            circle.textContent = icons[index];
+            circle.style.background = colors[index];
+        }
+
+        function displayQuestion() {
+            if (currentQuestion >= questions.length) {
+                showResults();
+                return;
+            }
+
+            const question = questions[currentQuestion];
+            const section = document.getElementById('questionSection');
+            answered = false;
+
+            updateProgress();
+            updateMotivationCircle();
+
+            let questionHTML = `
+                <div class="question-title">${question.title}</div>
+                <div class="question-text">${question.question}</div>
+                <div class="equation">${question.equation}</div>
+            `;
+
+            if (question.hint) {
+                questionHTML += `<div class="hint">💡 تلميح: ${question.hint}</div>`;
+            }
+
+            if (question.type === 'multiple') {
+                questionHTML += '<div class="options">';
+                question.options.forEach((option, index) => {
+                    questionHTML += `<div class="option" onclick="selectOption(${index})">${option}</div>`;
+                });
+                questionHTML += '</div>';
+            } else if (question.type === 'true-false') {
+                questionHTML += `
+                    <div class="true-false-container">
+                        <button class="true-false-btn" onclick="selectTrueFalse(true)">صح ✓</button>
+                        <button class="true-false-btn" onclick="selectTrueFalse(false)">خطأ ✗</button>
+                    </div>
+                `;
+            } else if (question.type === 'fill') {
+                questionHTML += `
+                    <div class="input-container">
+                        <input type="number" class="answer-input" id="userAnswer" placeholder="اكتب إجابتك هنا">
+                        <button class="submit-btn" onclick="checkFillAnswer()">تأكيد الإجابة</button>
+                    </div>
+                `;
+            }
+
+            section.innerHTML = questionHTML;
+        }
+
+        function selectOption(selectedIndex) {
+            if (answered) return;
+
+            const question = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            const isCorrect = selectedIndex === question.correct;
+
+            answered = true;
+
+            options[selectedIndex].classList.add(isCorrect ? 'correct' : 'wrong');
+            if (!isCorrect) {
+                options[question.correct].classList.add('correct');
+            }
+
+            showFeedback(isCorrect, question.explanation);
+            if (isCorrect) score++;
+            updateStars(isCorrect);
+        }
+
+        function selectTrueFalse(selectedAnswer) {
+            if (answered) return;
+
+            const question = questions[currentQuestion];
+            const isCorrect = selectedAnswer === question.correct;
+            const buttons = document.querySelectorAll('.true-false-btn');
+
+            answered = true;
+
+            buttons.forEach(btn => {
+                if ((btn.textContent.includes('صح') && selectedAnswer) || 
+                    (btn.textContent.includes('خطأ') && !selectedAnswer)) {
+                    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+                }
+            });
+
+            showFeedback(isCorrect, question.explanation);
+            if (isCorrect) score++;
+            updateStars(isCorrect);
+        }
+
+        function checkFillAnswer() {
+            if (answered) return;
+
+            const userAnswer = document.getElementById('userAnswer').value.trim();
+            const question = questions[currentQuestion];
+            const isCorrect = userAnswer === question.correct;
+
+            answered = true;
+
+            const input = document.getElementById('userAnswer');
+            input.style.borderColor = isCorrect ? '#28a745' : '#dc3545';
+            input.style.backgroundColor = isCorrect ? '#d1ecf1' : '#f8d7da';
+
+            showFeedback(isCorrect, question.explanation);
+            if (isCorrect) score++;
+            updateStars(isCorrect);
+        }
+
+        function showFeedback(isCorrect, explanation) {
+            const feedbackHTML = `
+                <div class="feedback ${isCorrect ? 'correct' : 'wrong'}">
+                    ${isCorrect ? getEncouragingMessage() : 'إجابة خاطئة، لا تيأس!'}
+                    <br><br>
+                    <strong>الشرح:</strong> ${explanation}
+                </div>
+                <button class="next-btn" onclick="nextQuestion()">
+                    ${currentQuestion === questions.length - 1 ? 'عرض النتائج' : 'السؤال التالي'}
+                </button>
+            `;
+
+            document.getElementById('questionSection').innerHTML += feedbackHTML;
+
+            // تأثير بصري
+            const circle = document.getElementById('motivationCircle');
+            circle.classList.add('bounce');
+            setTimeout(() => circle.classList.remove('bounce'), 600);
+        }
+
+        function getEncouragingMessage() {
+            const messages = [
+                'ممتاز! إجابة صحيحة! 🎉',
+                'رائع جداً! استمر هكذا! ⭐',
+                'إجابة مثالية! أحسنت! 👏',
+                'بارك الله فيك! إجابة صحيحة! 🌟',
+                'ممتاز! أنت تتقدم بشكل رائع! 🚀'
+            ];
+            return messages[Math.floor(Math.random() * messages.length)];
+        }
+
+        function updateStars(isCorrect) {
+            const stars = document.querySelectorAll('.star');
+            const earnedStars = isCorrect ? 3 : Math.max(1, 3 - Math.floor(Math.random() * 2));
+            
+            stars.forEach((star, index) => {
+                star.classList.toggle('active', index < earnedStars);
+            });
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            displayQuestion();
+        }
+
+        function showResults() {
+            document.getElementById('questionSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'block';
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            document.getElementById('finalScore').textContent = `${score} من ${questions.length} (${percentage}%)`;
+
+            const messageEl = document.getElementById('performanceMessage');
+            let message, className;
+
+            if (percentage >= 80) {
+                message = '🏆 ممتاز جداً! أداء رائع في درس المعادلات!';
+                className = 'excellent';
+            } else if (percentage >= 60) {
+                message = '👍 جيد جداً! تحسن ملحوظ، استمر في التدريب!';
+                className = 'good';
+            } else {
+                message = '💪 لا تيأس! راجع الدرس وحاول مرة أخرى!';
+                className = 'needs-improvement';
+            }
+
+            messageEl.textContent = message;
+            messageEl.className = `performance-message ${className}`;
+
+            // تحديث شريط التقدم إلى 100%
+            document.getElementById('progressFill').style.width = '100%';
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            
+            document.getElementById('questionSection').style.display = 'block';
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('progressFill').style.width = '0%';
+            
+            displayQuestion();
+        }
+
+        function shareQuiz() {
+            const text = 'جرب هذا الدرس التفاعلي الرائع للمعادلات - الصف الثالث المتوسط!';
+            const url = window.location.href;
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // بدء التطبيق
+        displayQuestion();
+    </script>
+</body>
+</html>
